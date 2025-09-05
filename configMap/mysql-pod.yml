@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mysqldbpod
+spec:
+  containers:
+    - name: mysql-container
+      image: mysql:5.7
+      env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: "rootpasswd"
+      volumeMounts:
+        - mountPath: /var/lib/mysql
+          name: dbvol
+          subPath: mysql
+  volumes:
+    - name: dbvol
+      hostPath:
+        path: /data
+        type: DirectoryOrCreate

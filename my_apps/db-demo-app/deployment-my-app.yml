@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  # Unique key of the Deployment instance
+  name: my-nodedb-app
+spec:
+  # 3 Pods should exist at all times.
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nodedb-app
+  template:
+    metadata:
+      labels:
+        # Apply this label to pods and default
+        # the Deployment label selector to this value
+        app: nodedb-app
+    spec:
+      containers:
+      - name: nodedb-app
+        # Run this image
+        image: node:22
+      - name: mongodb
+        image: mongo:7
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-my-nodedbapp
+spec:
+  ports:
+    # Accept traffic sent to port 80
+    - name: http
+      port: 8080
+      targetPort: 3000
+  selector:
+    app: nodedb-app
+  type: LoadBalancer

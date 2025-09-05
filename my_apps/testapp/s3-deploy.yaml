@@ -1,0 +1,31 @@
+Resources:
+  S3Buckets:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: "new-bucket-venkata-s3"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: alias/aws/s3
+      PublicAccessBlockConfiguration:
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  S3BucketsPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref S3Buckets            # <-- Use correct logical ID
+      PolicyDocument:
+        Id: RequireEncryptionInTransit
+        Version: '2012-10-17'
+        Statement:
+          - Principal: '*'
+            Action: '*'
+            Effect: Deny
+            Resource:
+              - !GetAtt S3Buckets.Arn      # <-- Correct logical ID
+              - !Sub ${S3Buckets.Arn}/*   # <-- Correct logical ID
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'

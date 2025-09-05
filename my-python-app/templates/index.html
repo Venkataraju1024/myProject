@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>People — Simple DB App</title>
+<style>
+body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;margin:40px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px;border:1px solid #ddd;text-align:left}
+a.button{display:inline-block;padding:6px 10px;background:#2b8aef;color:#fff;border-radius:6px;text-decoration:none}
+form{display:inline}
+</style>
+</head>
+<body>
+<h1>People</h1>
+<p><a class="button" href="/add">Add person</a></p>
+
+
+{% if people %}
+<table>
+<thead>
+<tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr>
+</thead>
+<tbody>
+{% for p in people %}
+<tr>
+<td>{{ p.id }}</td>
+<td>{{ p.name }}</td>
+<td>{{ p.email }}</td>
+<td>
+<form method="post" action="/delete/{{ p.id }}" onsubmit="return confirm('Delete this person?');">
+<button type="submit">Delete</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No people yet.</p>
+{% endif %}
+</body>
+</html>
